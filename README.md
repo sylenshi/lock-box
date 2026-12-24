@@ -1,87 +1,156 @@
-# LOCKBOX · 末班值班室
+<div align="center">
+  <img src="./docs/lockbox-icon.svg" width="112" alt="LOCKBOX logo" />
 
-一款第一人称 3D 密室悬疑解谜游戏（仅网页版）。你在深夜的值班室里醒来，需要从线索中找出密码、打开柜子、拿到门禁卡，在警报结束前刷卡离开。
+  <h1>LOCKBOX</h1>
 
-A first-person 3D escape-room mystery game (web build only). Wake up in a night-shift duty room, piece together clues to find the codes, unlock the locker, pick up the access card, and swipe out before the alarm ends.
+  <p><strong>A first-person 3D escape-room mystery set in a 1990s night-shift duty room, playable in the browser.</strong></p>
 
-仓库 / Repository: https://github.com/sylenshi/lock-box
+  <p>
+    <img src="https://img.shields.io/badge/version-1.0.0-2563EB" alt="Version 1.0.0" />
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-16A34A" alt="License: MIT" /></a>
+    <img src="https://img.shields.io/badge/Godot-4.8-478CBF?logo=godotengine&logoColor=white" alt="Godot 4.8" />
+    <img src="https://img.shields.io/badge/WebGL-2.0-990000?logo=webgl&logoColor=white" alt="WebGL 2.0" />
+    <img src="https://img.shields.io/badge/GDScript-355570?logo=godotengine&logoColor=white" alt="GDScript" />
+  </p>
 
-## 目录结构 / Project structure
+  <p><strong>v1.0.0</strong> · Released on 2026-12-24</p>
+  <p><strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a></p>
+</div>
 
-```
-.
-├── project.godot          # 工程配置 / Godot project settings
-├── export_presets.cfg     # 仅保留 Web 导出预设 / Web export preset only
+LOCKBOX (末班值班室, "The Last Night Shift") is a first-person 3D escape-room mystery. You wake up in a power-cut duty room late at night and have to search the room for clues, work out the codes, unlock the locker, and pick up the access card. Then you swipe your way out before the alarm runs out. The game is built with Godot 4.8 and ships as a web build only. It plays in a desktop browser with a mouse.
+
+## Screenshots
+
+| Custom loading screen | Inside the duty room |
+| --- | --- |
+| ![LOCKBOX loading screen with the title, progress bar, and controls](docs/screenshots/preview-loading.png) | ![First-person view of the dark duty room, lit by a flashlight, with the player's hands visible](docs/screenshots/preview-room.png) |
+
+## Features
+
+- **1990s duty-room atmosphere** — a realistic 3D room with period lockers, a desk, a CRT monitor, fluorescent lights, and worn surfaces. It starts in a blackout, and you explore it by flashlight.
+- **Visible first-person body** — modeled hands and arms, plus a visible body when you look down, keep the first-person view grounded.
+- **Four-step escape loop** — find the clues, enter the codes on the keypads, unlock the locker, and pick up the access card to swipe out.
+- **Escalating tension** — oppressive events build as you progress, with knocks, flickering lights, blackouts, and alarms, backed by 16 sound effects.
+- **Browser-ready controls and rendering** — Pointer Lock mouse look with on-screen prompts, HiDPI rendering, 2x MSAA, and a 60 FPS cap for smooth play on high-resolution displays.
+- **Custom loading screen** — a dark, period-styled loading page that shows download progress and the key controls before the game starts.
+
+## Tech Stack
+
+| Area | Technology |
+| --- | --- |
+| Engine | Godot 4.8 (stable), Jolt Physics |
+| Language | GDScript |
+| Rendering | WebGL 2.0 (Compatibility renderer in the web build), HiDPI, 2x MSAA |
+| 3D assets | Blender, exported as glTF 2.0 (`.glb`) with PNG albedo textures |
+| Audio | 16 WAV sound effects |
+| Web shell | Custom HTML5 shell with the loading screen and control hints |
+| Target | Desktop web browsers with WebGL 2.0 and a mouse |
+
+## Project Structure
+
+```text
+lock-box/
+├── project.godot              # Godot project settings
+├── export_presets.cfg         # Web export preset
 ├── export/
-│   └── web_shell.html     # 自定义网页外壳（中文加载页、键位与电脑端提示）
+│   └── web_shell.html         # Custom web shell (loading screen, controls, desktop notice)
 ├── scenes/
-│   └── main.tscn          # 主场景 / main scene
+│   └── main.tscn              # Main scene
 ├── scripts/
-│   ├── main.gd            # 主流程、解谜、压迫事件、结局、鼠标锁定提示
-│   ├── player.gd          # 第一人称移动与视角
-│   ├── interactable.gd    # 可交互物
-│   ├── game_state.gd      # 全局状态（autoload）
-│   └── perf_merge_static.gd  # 静态网格合并（autoload）
+│   ├── main.gd                # Game flow, puzzles, tension events, endings, Pointer Lock prompt
+│   ├── player.gd              # First-person movement and camera
+│   ├── interactable.gd        # Interactable objects
+│   ├── game_state.gd          # Global game state (autoload)
+│   └── perf_merge_static.gd   # Static mesh merging (autoload)
 ├── assets/
-│   ├── models/            # 房间、角色、第一人称手臂模型（.glb）与贴图
-│   ├── audio/             # 16 个音效（.wav）
-│   ├── fonts/             # 子集化中文字体 NotoSansCJKsc-Bold-subset.otf 及其 OFL.txt 许可
-│   └── shaders/           # 暗角着色器
-├── README.md
-└── THIRD_PARTY_LICENSES.md  # 第三方资源许可 / third-party licenses
+│   ├── models/                # Room, character, and first-person arm models (.glb) with textures
+│   ├── audio/                 # 16 sound effects (.wav)
+│   ├── fonts/                 # Subset Chinese font and its OFL.txt license
+│   └── shaders/               # Vignette shader
+├── docs/
+│   ├── lockbox-icon.svg       # Project icon
+│   └── screenshots/           # Preview screenshots used in the README
+├── LICENSE                    # MIT License
+├── README.md                  # English documentation
+├── README.zh-CN.md            # Chinese documentation
+└── THIRD_PARTY_LICENSES.md    # Third-party asset licenses
 ```
 
-`*.import` 与 `*.uid` 文件是 Godot 的资源导入设置和资源标识，请一并保留。
-The `.godot/` folder is an import cache and is not committed; Godot regenerates it on first open.
+The `*.import` and `*.uid` files store Godot's resource import settings and resource IDs, so keep them with the project. The `.godot/` folder is an import cache. It is not committed, and Godot regenerates it the first time you open the project.
 
-## 获取源码 / Get the source
+## Getting Started
+
+### Prerequisites
+
+- **Godot 4.8 stable**, the version used to build this project
+- **Godot 4.8 export templates**, needed only to export the web build
+- **A desktop browser with WebGL 2.0 support** and a mouse
+- Python 3, or any other static HTTP server, to run the exported build locally
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/sylenshi/lock-box.git
 cd lock-box
 ```
 
-## 在 Godot 中打开 / Open in Godot
+### 2. Open the project in Godot
 
-1. 安装 Godot **4.8 stable**（本工程使用 4.8 制作）。
-2. 打开 Godot 项目管理器，选择“导入”，选中本目录下的 `project.godot`。
-3. 首次打开会自动导入资源（生成 `.godot/`），完成后按 F5 运行。
+1. Open the Godot Project Manager and choose **Import**.
+2. Select `project.godot` in the cloned directory.
+3. On the first open, Godot imports the assets and creates `.godot/`. When the import finishes, press **F5** to run the game.
 
-## 导出网页版 / Export the Web build
+### 3. Export the web build
 
-1. 在 Godot 中安装与 4.8 对应的导出模板（编辑器 → 管理导出模板）。
-2. 菜单“项目 → 导出…”，选择唯一的 **Web** 预设，导出到 `../web/index.html`。
-3. 命令行方式：
-   ```bash
-   mkdir -p ../web
-   godot --headless --path . --export-release "Web" ../web/index.html
-   ```
+Install the export templates that match Godot 4.8 (**Editor → Manage Export Templates**).
 
-网页版需要通过 HTTP 服务打开，不能直接双击 `index.html`：
+In the editor, open **Project → Export…**, select the **Web** preset, and export to `../web/index.html`.
+
+From the command line, run this from the repository root:
+
+```bash
+mkdir -p ../web
+godot --headless --path . --export-release "Web" ../web/index.html
+```
+
+### 4. Run the build locally
+
+Serve the export over HTTP:
 
 ```bash
 cd ../web
 python3 -m http.server 8000
-# 然后用电脑浏览器打开 http://localhost:8000/index.html
 ```
 
-## 操作 / Controls
+Open **http://localhost:8000/index.html** in a desktop browser, then click the game view to lock the mouse and start playing.
 
-| 按键 | 功能 |
-|---|---|
-| `WASD` | 移动 |
-| 鼠标 | 转动视角（先点击画面锁定鼠标） |
-| `E` / 左键 | 交互；关闭值班日志、寻人启事、密码面板 |
-| `F` | 开关手电 |
-| `1`–`5` | 选择道具 |
-| `Shift` | 加速 |
-| `Esc` | 释放鼠标（再点一下画面可重新锁定） |
-| `R` | 结局后重新开始 |
+Do not open `index.html` directly by double-clicking it. Browsers block the engine's `.wasm` and `.pck` files from loading over `file://`, so the page needs an HTTP or HTTPS server.
 
-建议使用电脑浏览器与鼠标游玩。
+## Controls
 
-## 第三方资源许可 / Third-party licenses
+| Input | Action |
+| --- | --- |
+| `W` `A` `S` `D` | Move |
+| Mouse | Look around (click the game view first to lock the mouse) |
+| `E` / Left mouse button | Interact; close the duty log, missing-person notice, or keypad |
+| `F` | Toggle the flashlight |
+| `1`–`5` | Select an inventory item |
+| `0`–`9`, `Backspace`, `Enter` | Enter, delete, and confirm digits on a keypad |
+| `Shift` | Sprint |
+| `Esc` | Release the mouse (click the game view again to lock it) |
+| `R` | Restart after an ending |
 
-游戏内中文字体 `assets/fonts/NotoSansCJKsc-Bold-subset.otf` 是 Google / Adobe **Noto Sans CJK SC** Bold 的子集，按 **SIL Open Font License 1.1** 分发。完整许可文本见 [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt)，汇总见 [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)。
+A desktop browser and a mouse are recommended.
 
-The in-game Chinese font `assets/fonts/NotoSansCJKsc-Bold-subset.otf` is a subset of **Noto Sans CJK SC** Bold by Google / Adobe, distributed under the **SIL Open Font License 1.1**. See [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt) and [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
+## Deployment and Verification
+
+- **Static hosting** — upload the exported files (`index.html`, `index.js`, `index.wasm`, `index.pck`, and the icon and audio worklet files) to any static web host. The build does not use threads, so it does not need cross-origin isolation headers.
+- **HTTP/HTTPS only** — the game must be served over HTTP or HTTPS. It does not run from `file://`.
+- **Compression** — enable gzip or Brotli on the host. The raw export is about 35.8 MiB, mostly `index.wasm`, and compression brings the transferred size down to about 14.1 MiB.
+- **Quick check** — open the page, wait for the loading screen to finish, and click the game view. The mouse should lock and the view should follow it. Press `Esc` to release the mouse, then click again to lock it. The browser developer console should show no errors.
+
+## License
+
+LOCKBOX is available under the [MIT License](LICENSE).
+
+The in-game Chinese font, `assets/fonts/NotoSansCJKsc-Bold-subset.otf`, is a subset of Noto Sans CJK SC Bold by Google / Adobe. It is distributed under the SIL Open Font License 1.1. See [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt) and [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) for details.

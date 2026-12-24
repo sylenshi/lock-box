@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="LOCKBOX sealed room">
+  <defs>
+    <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="34" y1="94" x2="97" y2="64">
+      <stop offset="0" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#FDE68A" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#11161D"/>
+  <rect x="1" y="1" width="126" height="126" rx="27" fill="none" stroke="#2A3444" stroke-width="2"/>
+  <!-- flashlight cone from the lower-left corner toward the locked exit -->
+  <path d="M34 94 97 47v34Z" fill="url(#beam)"/>
+  <!-- sealed room walls (floor plan), 9px thick, with one exit gap on the right -->
+  <path fill="#E2E8F0" fill-rule="evenodd" d="M21.5 21.5h85v85h-85Z M30.5 30.5v67h67v-67Z"/>
+  <rect x="97.5" y="50" width="9" height="28" fill="#11161D"/>
+  <!-- crimson lock bar sealing the exit -->
+  <rect x="96" y="47.5" width="12" height="33" rx="2.5" fill="#EF4444"/>
+</svg>
