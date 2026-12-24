@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./docs/lockbox-icon.svg" width="112" alt="LOCKBOX 图标" />
 
-  <h1>LOCKBOX · 末班值班室</h1>
+  <h1>LOCKBOX · 末日值班室</h1>
 
   <p><strong>一款以 90 年代深夜值班室为舞台、可在浏览器中游玩的第一人称 3D 密室悬疑解谜游戏。</strong></p>
 
@@ -17,7 +17,7 @@
   <p><a href="./README.md">English</a> · <strong>简体中文</strong></p>
 </div>
 
-《LOCKBOX · 末班值班室》是一款第一人称 3D 密室悬疑解谜游戏。你在深夜停电的值班室里醒来，需要在房间里寻找线索、推理出密码、打开储物柜并拿到门禁卡，然后在警报结束前刷卡离开。游戏使用 Godot 4.8 制作，仅提供网页版，建议使用电脑浏览器与鼠标游玩。
+《LOCKBOX · 末日值班室》是一款第一人称 3D 密室悬疑解谜游戏。你在深夜停电的值班室里醒来，需要在房间里寻找线索、推理出密码、打开储物柜并拿到门禁卡，然后在警报结束前刷卡离开。游戏使用 Godot 4.8 制作，仅提供网页版，建议使用电脑浏览器与鼠标游玩。
 
 ## 实机预览
 
@@ -151,6 +151,6 @@ python3 -m http.server 8000
 
 ## 开源许可证
 
-《LOCKBOX · 末班值班室》采用 [MIT 许可证](LICENSE)。
+《LOCKBOX · 末日值班室》采用 [MIT 许可证](LICENSE)。
 
 游戏内中文字体 `assets/fonts/NotoSansCJKsc-Bold-subset.otf` 是 Google / Adobe 的 Noto Sans CJK SC Bold 的子集，按 SIL Open Font License 1.1 分发。详见 [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt) 和 [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)。

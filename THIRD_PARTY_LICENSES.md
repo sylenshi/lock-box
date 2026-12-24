@@ -1,7 +1,7 @@
 # 第三方资源许可 / Third-party licenses
 
-本文件列出《LOCKBOX · 末班值班室》源码仓库中使用的第三方资源及其许可。
-This file lists third-party assets used in the LOCKBOX · 末班值班室 source repository and their licenses.
+本文件列出《LOCKBOX · 末日值班室》源码仓库中使用的第三方资源及其许可。
+This file lists third-party assets used in the LOCKBOX · 末日值班室 source repository and their licenses.
 
 ## 字体 / Font
 

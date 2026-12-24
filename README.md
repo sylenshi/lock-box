@@ -17,7 +17,7 @@
   <p><strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a></p>
 </div>
 
-LOCKBOX (末班值班室, "The Last Night Shift") is a first-person 3D escape-room mystery. You wake up in a power-cut duty room late at night and have to search the room for clues, work out the codes, unlock the locker, and pick up the access card. Then you swipe your way out before the alarm runs out. The game is built with Godot 4.8 and ships as a web build only. It plays in a desktop browser with a mouse.
+LOCKBOX (末日值班室, "The Last Night Shift") is a first-person 3D escape-room mystery. You wake up in a power-cut duty room late at night and have to search the room for clues, work out the codes, unlock the locker, and pick up the access card. Then you swipe your way out before the alarm runs out. The game is built with Godot 4.8 and ships as a web build only. It plays in a desktop browser with a mouse.
 
 ## Screenshots
 

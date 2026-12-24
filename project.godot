@@ -3,7 +3,7 @@ config_version=5
 
 [application]
 
-config/name="LOCKBOX · 末班值班室"
+config/name="LOCKBOX · 末日值班室"
 run/main_scene="res://scenes/main.tscn"
 run/max_fps=60
 config/features=PackedStringArray("4.8", "Forward Plus")

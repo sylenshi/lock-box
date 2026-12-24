@@ -1,5 +1,5 @@
 extends Node3D
-## 《末班值班室》LOCKBOX：第一人称移动、交互、背包和解谜流程，以及音效、压迫事件与结局。
+## 《末日值班室》LOCKBOX：第一人称移动、交互、背包和解谜流程，以及音效、压迫事件与结局。
 ## 坐标系：+Z 指向出口（北墙），+X 为东墙。出口门中心在 X=1。
 
 const FONT := preload("res://assets/fonts/NotoSansCJKsc-Bold-subset.otf")
