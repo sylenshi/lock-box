@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+	<title>LOCKBOX · 末班值班室</title>
+	<style>
+*, *::before, *::after {
+	box-sizing: border-box;
+}
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	width: 100%;
+	height: 100%;
+}
+body {
+	background-color: #070a0d;
+	color: #dce8ee;
+	font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+	overflow: hidden;
+	touch-action: none;
+}
+#canvas {
+	display: block;
+}
+#canvas:focus {
+	outline: none;
+}
+#status {
+	position: fixed;
+	inset: 0;
+	z-index: 20;
+	background: radial-gradient(circle at 50% 38%, #101920 0%, #070a0d 72%);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	padding: 24px;
+	transition: opacity 0.35s ease;
+}
+#status.hidden {
+	opacity: 0;
+	pointer-events: none;
+	visibility: hidden;
+}
+.loader-card {
+	width: 100%;
+	max-width: 480px;
+	background: rgba(12, 18, 24, 0.86);
+	border: 1px solid rgba(143, 180, 217, 0.22);
+	border-radius: 3px;
+	padding: 32px 28px 26px;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+	text-align: center;
+}
+.game-eyebrow {
+	margin: 0 0 8px;
+	padding-left: 0.42em;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.42em;
+	text-transform: uppercase;
+	color: rgba(143, 180, 217, 0.78);
+}
+.game-title {
+	margin: 0 0 6px;
+	font-size: 28px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	color: #e8f1f5;
+}
+.game-subtitle {
+	margin: 0 0 26px;
+	font-size: 13px;
+	letter-spacing: 0.08em;
+	color: rgba(190, 210, 222, 0.62);
+}
+.progress-wrap {
+	width: 100%;
+	height: 8px;
+	background: rgba(255, 255, 255, 0.08);
+	border-radius: 3px;
+	overflow: hidden;
+	margin-bottom: 12px;
+}
+.progress-fill {
+	height: 100%;
+	width: 0%;
+	background: linear-gradient(90deg, #4e8a78 0%, #8fb4d9 100%);
+	border-radius: 3px;
+	transition: width 0.15s ease-out;
+}
+.progress-fill.indeterminate {
+	width: 35%;
+	animation: slide 1.2s infinite ease-in-out;
+}
+@keyframes slide {
+	0% { transform: translateX(-110%); }
+	100% { transform: translateX(310%); }
+}
+.status-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 13px;
+	color: rgba(214, 230, 236, 0.85);
+	margin-bottom: 22px;
+}
+.controls-box {
+	display: grid;
+	grid-template-columns: repeat(3, max-content);
+	justify-content: center;
+	gap: 6px 18px;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+	padding-top: 16px;
+	font-size: 12.5px;
+	line-height: 1.85;
+	color: rgba(198, 214, 224, 0.78);
+}
+.controls-box .ctrl {
+	display: inline-flex;
+	align-items: center;
+	white-space: nowrap;
+}
+.controls-box .k {
+	display: inline-block;
+	padding: 1px 6px;
+	margin: 0 2px;
+	border-radius: 3px;
+	background: rgba(255, 255, 255, 0.08);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	color: #e8f1f5;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 11.5px;
+}
+#status-notice {
+	display: none;
+	margin-top: 16px;
+	padding: 12px 14px;
+	border-radius: 3px;
+	background: rgba(138, 42, 42, 0.35);
+	border: 1px solid rgba(224, 77, 69, 0.55);
+	color: #ffd8d6;
+	font-size: 13px;
+	line-height: 1.5;
+	text-align: left;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+#mobile-notice {
+	display: none;
+	margin-top: 16px;
+	padding: 11px 14px;
+	border-radius: 3px;
+	background: rgba(180, 128, 46, 0.2);
+	border: 1px solid rgba(232, 178, 86, 0.5);
+	color: #f6ddb0;
+	font-size: 13.5px;
+	font-weight: 600;
+	line-height: 1.5;
+}
+#mobile-banner {
+	display: none;
+	position: fixed;
+	top: 12px;
+	left: 12px;
+	right: 12px;
+	z-index: 30;
+	padding: 10px 14px;
+	border-radius: 3px;
+	background: rgba(16, 22, 28, 0.92);
+	border: 1px solid rgba(232, 178, 86, 0.55);
+	color: #f6ddb0;
+	font-size: 13.5px;
+	font-weight: 600;
+	text-align: center;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+@media (max-width: 768px), (pointer: coarse) {
+	#mobile-notice {
+		display: block;
+	}
+	/* 加载页显示期间只保留卡片内的 #mobile-notice；加载结束后才显示顶部 #mobile-banner，避免重复 */
+	body.game-ready #mobile-banner {
+		display: block;
+	}
+}
+	</style>
+	$GODOT_HEAD_INCLUDE
+</head>
+<body>
+	<canvas id="canvas">当前浏览器不支持 Canvas。</canvas>
+	<noscript>请启用 JavaScript 后再体验《末班值班室》。</noscript>
+
+	<div id="mobile-banner">请使用电脑浏览器与鼠标体验</div>
+
+	<div id="status">
+		<div class="loader-card">
+			<p class="game-eyebrow">LOCKBOX</p>
+			<h1 class="game-title">末班值班室</h1>
+			<p class="game-subtitle">第一人称密室悬疑 · 网页版</p>
+			<div class="progress-wrap">
+				<div id="progress-fill" class="progress-fill indeterminate"></div>
+			</div>
+			<div class="status-row">
+				<span id="status-text">正在加载值班室资源…</span>
+				<span id="status-percent">0%</span>
+			</div>
+			<div class="controls-box">
+				<span class="ctrl"><span class="k">WASD</span>&nbsp;移动</span>
+				<span class="ctrl"><span class="k">鼠标</span>&nbsp;转视角</span>
+				<span class="ctrl"><span class="k">E</span>&nbsp;交互 / 关闭界面</span>
+				<span class="ctrl"><span class="k">F</span>&nbsp;手电</span>
+				<span class="ctrl"><span class="k">1-5</span>&nbsp;选道具</span>
+				<span class="ctrl"><span class="k">Esc</span>&nbsp;释放鼠标</span>
+			</div>
+			<div id="mobile-notice">请使用电脑浏览器与鼠标体验</div>
+			<div id="status-notice"></div>
+		</div>
+	</div>
+
+	<script src="$GODOT_URL"></script>
+	<script>
+const GODOT_CONFIG = $GODOT_CONFIG;
+const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const progressFill = document.getElementById('progress-fill');
+	const statusText = document.getElementById('status-text');
+	const statusPercent = document.getElementById('status-percent');
+	const statusNotice = document.getElementById('status-notice');
+	const mobileBanner = document.getElementById('mobile-banner');
+
+	let initializing = true;
+
+	function showError(msg) {
+		console.error(msg);
+		statusText.textContent = '加载失败';
+		progressFill.classList.remove('indeterminate');
+		statusNotice.style.display = 'block';
+		statusNotice.textContent = msg;
+		initializing = false;
+	}
+
+	function displayFailureNotice(err) {
+		if (err instanceof Error) {
+			showError(err.message);
+		} else if (typeof err === 'string') {
+			showError(err);
+		} else {
+			showError('发生未知错误，请刷新页面重试。');
+		}
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let regPromise;
+			try {
+				regPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				regPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			Promise.race([
+				regPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				new Promise((resolve) => setTimeout(resolve, 2000)),
+			]).then(() => {
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			displayFailureNotice('当前浏览器缺少运行所需特性：\n' + missing.join('\n'));
+		}
+	} else {
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					const pct = Math.min(100, Math.round((current / total) * 100));
+					progressFill.classList.remove('indeterminate');
+					progressFill.style.width = pct + '%';
+					statusPercent.textContent = pct + '%';
+					if (pct >= 100) {
+						statusText.textContent = '正在初始化画面…';
+					} else {
+						statusText.textContent = '正在加载值班室资源…';
+					}
+				} else {
+					progressFill.classList.add('indeterminate');
+					statusText.textContent = '正在准备引擎…';
+				}
+			},
+		}).then(() => {
+			initializing = false;
+			progressFill.classList.remove('indeterminate');
+			progressFill.style.width = '100%';
+			statusPercent.textContent = '100%';
+			statusOverlay.classList.add('hidden');
+			document.body.classList.add('game-ready');
+			if (mobileBanner && !window.matchMedia('(max-width: 768px), (pointer: coarse)').matches) {
+				mobileBanner.style.display = 'none';
+			}
+		}, displayFailureNotice);
+	}
+}());
+	</script>
+</body>
+</html>
